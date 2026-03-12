@@ -41,3 +41,20 @@ app.use('/api/auth', authRouter)
 
 
 
+// added middleware for handling errors 
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(err.status || 500).json({
+        success: false,
+        message: err.message || 'Internal server error'
+    });
+});
+
+// Middleware to handle 404 Requests
+app.use('*', (req, res) => {
+    res.status(404).json({
+        success: false,
+        message: 'Route not found'
+    });
+});
+
