@@ -1,11 +1,24 @@
-import React from 'react'
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import Dashboard from "./pages/Dashboard";
+import Template from "./pages/Template";
 
 const App = () => {
   return (
-    <div className='w-full h-screen bg-zinc-950'>
-      <h2 className='text-slate-200 font-bold text-4xl text-center'>ATS Resume Builder | Careerforge Pro</h2>
-    </div>
-  )
-}
+    <BrowserRouter>
 
-export default App
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/template" element={<Template />} />
+      </Routes>
+
+    </BrowserRouter>
+  );
+};
+
+export default App;
