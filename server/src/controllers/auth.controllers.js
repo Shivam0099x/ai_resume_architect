@@ -42,7 +42,7 @@ export const register = async (req, res) => {
         res.status(500).json({
             success: false,
             message: 'Error registering user',
-            error: process.env.NODE_ENV === 'development' ? error.message : undefined
+            error: error.message
         });
     }
 };
