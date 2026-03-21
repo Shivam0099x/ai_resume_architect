@@ -5,7 +5,6 @@ export default function AdminPage() {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
       <div className="w-64 bg-white shadow-lg p-5">
         <h2 className="text-2xl font-bold mb-6">CareerForge Admin</h2>
         <ul className="space-y-3">
@@ -16,10 +15,8 @@ export default function AdminPage() {
         </ul>
       </div>
 
-      {/* Main Content */}
       <div className="flex-1 p-6">
 
-        {/* Dashboard */}
         {activeTab === "dashboard" && (
           <div>
             <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
@@ -31,7 +28,6 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Users */}
         {activeTab === "users" && (
           <div>
             <h1 className="text-2xl font-bold mb-4">User List</h1>
@@ -56,7 +52,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Templates */}
+
         {activeTab === "templates" && (
           <div>
             <h1 className="text-2xl font-bold mb-4">Resume Templates</h1>
@@ -81,7 +77,6 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Jobs */}
         {activeTab === "jobs" && (
           <div>
             <h1 className="text-2xl font-bold mb-4">Manage Jobs</h1>
