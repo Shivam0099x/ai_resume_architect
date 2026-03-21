@@ -1,59 +1,110 @@
-import React from "react";
-import { Users, FileText, Briefcase } from "lucide-react";
+import React, { useState } from "react";
 
 export default function AdminPage() {
+  const [activeTab, setActiveTab] = useState("dashboard");
+
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      {/* Header */}
-      <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
-
-      {/* Cards Section */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Users Card */}
-        <div className="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center">
-          <Users className="w-10 h-10 mb-2 text-blue-500" />
-          <h2 className="text-xl font-semibold">Users</h2>
-          <p className="text-gray-500">Manage all users</p>
-          <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-            View Users
-          </button>
-        </div>
-
-        {/* Resumes Card */}
-        <div className="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center">
-          <FileText className="w-10 h-10 mb-2 text-green-500" />
-          <h2 className="text-xl font-semibold">Resumes</h2>
-          <p className="text-gray-500">View generated resumes</p>
-          <button className="mt-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
-            View Resumes
-          </button>
-        </div>
-
-        {/* Jobs Card */}
-        <div className="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center">
-          <Briefcase className="w-10 h-10 mb-2 text-purple-500" />
-          <h2 className="text-xl font-semibold">Jobs</h2>
-          <p className="text-gray-500">Manage job listings</p>
-          <button className="mt-4 px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">
-            Manage Jobs
-          </button>
-        </div>
+    <div className="flex min-h-screen bg-gray-100">
+      {/* Sidebar */}
+      <div className="w-64 bg-white shadow-lg p-5">
+        <h2 className="text-2xl font-bold mb-6">CareerForge Admin</h2>
+        <ul className="space-y-3">
+          <li onClick={() => setActiveTab("dashboard")} className="cursor-pointer hover:text-blue-500">Dashboard</li>
+          <li onClick={() => setActiveTab("users")} className="cursor-pointer hover:text-blue-500">Users</li>
+          <li onClick={() => setActiveTab("templates")} className="cursor-pointer hover:text-blue-500">Templates</li>
+          <li onClick={() => setActiveTab("jobs")} className="cursor-pointer hover:text-blue-500">Jobs</li>
+        </ul>
       </div>
 
-      {/* Quick Actions */}
-      <div className="mt-10 bg-white shadow-lg rounded-2xl p-6">
-        <h2 className="text-2xl font-semibold mb-4">Quick Actions</h2>
-        <div className="flex gap-4 flex-wrap">
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-            Add New Job
-          </button>
-          <button className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600">
-            Approve Resumes
-          </button>
-          <button className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
-            Delete User
-          </button>
-        </div>
+      {/* Main Content */}
+      <div className="flex-1 p-6">
+
+        {/* Dashboard */}
+        {activeTab === "dashboard" && (
+          <div>
+            <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-xl shadow">Total Users: 120</div>
+              <div className="bg-white p-6 rounded-xl shadow">Resumes Created: 340</div>
+              <div className="bg-white p-6 rounded-xl shadow">Active Jobs: 25</div>
+            </div>
+          </div>
+        )}
+
+        {/* Users */}
+        {activeTab === "users" && (
+          <div>
+            <h1 className="text-2xl font-bold mb-4">User List</h1>
+            <table className="w-full bg-white rounded-xl shadow">
+              <thead>
+                <tr className="border-b">
+                  <th className="p-3 text-left">Name</th>
+                  <th className="p-3 text-left">Email</th>
+                  <th className="p-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="p-3">John Doe</td>
+                  <td className="p-3">john@example.com</td>
+                  <td className="p-3 text-center">
+                    <button className="bg-red-500 text-white px-3 py-1 rounded">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Templates */}
+        {activeTab === "templates" && (
+          <div>
+            <h1 className="text-2xl font-bold mb-4">Resume Templates</h1>
+
+            <div className="mb-4">
+              <input
+                type="text"
+                placeholder="Template Name"
+                className="border p-2 rounded mr-2"
+              />
+              <button className="bg-blue-500 text-white px-4 py-2 rounded">
+                Add Template
+              </button>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl shadow">
+              <p>Template 1</p>
+              <button className="mt-2 bg-red-500 text-white px-3 py-1 rounded">
+                Delete
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Jobs */}
+        {activeTab === "jobs" && (
+          <div>
+            <h1 className="text-2xl font-bold mb-4">Manage Jobs</h1>
+
+            <div className="mb-4">
+              <input
+                type="text"
+                placeholder="Job Title"
+                className="border p-2 rounded mr-2"
+              />
+              <button className="bg-blue-500 text-white px-4 py-2 rounded">
+                Add Job
+              </button>
+            </div>
+
+            <div className="bg-white p-4 rounded-xl shadow">
+              <p>Frontend Developer</p>
+              <button className="mt-2 bg-red-500 text-white px-3 py-1 rounded">
+                Delete
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
