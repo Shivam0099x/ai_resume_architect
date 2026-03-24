@@ -11,18 +11,6 @@ import authRouter from '../src/routes/auth.routes.js'
 const app = express()
 const PORT = process.env.PORT || 8080
 
-connectDb()
-.then(()=>{
-  app.listen(PORT,(err)=>{
-    if(err){
-        console.log(`Error while starting the Server ${err.message}`)
-    }
-    console.log(`Server is running on http://localhost:${PORT}`)
-})
-})
-.catch((err)=>{
-    console.log(`Error while connecting to Db ${err.message}`)
-})
 
 
 
@@ -50,5 +38,16 @@ app.use((err, req, res, next) => {
     });
 });
 
-
+connectDb()
+.then(()=>{
+  app.listen(PORT,(err)=>{
+    if(err){
+        console.log(`Error while starting the Server ${err.message}`)
+    }
+    console.log(`Server is running on http://localhost:${PORT}`)
+})
+})
+.catch((err)=>{
+    console.log(`Error while connecting to Db ${err.message}`)
+})
 

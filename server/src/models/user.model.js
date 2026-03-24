@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         trim: true,
         match: [
-            /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/,
+            /^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$/,
             'Please provide a valid email'
         ]
     },
@@ -58,12 +58,12 @@ const userSchema = new mongoose.Schema({
 });
 
 
-userSchema.pre('save', async function(next) {
-    if (!this.isModified('password')) return next();
+userSchema.pre('save', async function() {
+    if (!this.isModified('password')) return ;
     
     const salt = await bcrypt.genSalt(10);
         this.password = await bcrypt.hash(this.password, salt);
-        // next();
+        
 });
 
 

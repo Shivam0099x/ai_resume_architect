@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Sidebar from "./Sidebar";
 import { Link as ScrollLink } from "react-scroll";
 import { Link } from "react-router-dom";
@@ -6,6 +6,15 @@ import { Link } from "react-router-dom";
 const Navbar = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
 
   return (
     <div className="bg-white shadow fixed top-0 left-0 w-full z-50">
@@ -75,20 +84,38 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center space-x-4">
 
-          <Link to="/login" className="text-gray-700 font-bold">
-            Login
-          </Link>
+            {user ? (
+              <>
+                <span className="font-medium text-gray-700">
+                  Hi, {user.name}
+                </span>
 
-          <Link
-            to="/dashboard"
-            className="bg-purple-600 text-white px-4 py-2 rounded-lg font-medium
-            transform transition-all duration-300 ease-in-out
-            hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/60"
-          >
-            Get Started
-          </Link>
+                <button
+                  onClick={() => {
+                    localStorage.removeItem("user");
+                    setUser(null);
+                  }}
+                  className="text-red-500 font-medium"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="text-gray-700 font-bold">
+                  Login
+                </Link>
 
-        </div>
+                <Link
+                  to="/dashboard"
+                  className="bg-purple-600 text-white px-4 py-2 rounded-lg"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
+
+          </div>
 
         <button
           className="md:hidden text-2xl"
