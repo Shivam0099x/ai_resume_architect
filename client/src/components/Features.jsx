@@ -1,6 +1,8 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const Features = () => {
+  const navigate=useNavigate()
   return (
     <section id="features" className="py-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-6">
@@ -16,7 +18,7 @@ const Features = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-          <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+          <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition" onClick={()=>navigate('/jdanalyzer')}>
             <h3 className="text-xl font-semibold mb-2">
               JD Analysis
             </h3>

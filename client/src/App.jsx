@@ -6,6 +6,7 @@ import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
 import Template from "./pages/Template";
 import AdminPage from "./pages/AdminPage";
+import JDAnalyzer from "./components/JDAnalyzer";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/template" element={<Template />} />
         <Route path="/admin" element={<AdminPage/>} />
+        <Route path="/jdanalyzer" element={<JDAnalyzer/>} />
       </Routes>
 
     </BrowserRouter>

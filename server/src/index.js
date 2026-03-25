@@ -6,6 +6,7 @@ import cors from 'cors'
 
 import { connectDb } from './lib/connection.js'
 import authRouter from '../src/routes/auth.routes.js'
+import aiRoutes from "./routes/ai.routes.js";
 
 
 const app = express()
@@ -26,6 +27,7 @@ app.use(cors({
 
 
 app.use('/api/auth', authRouter)
+app.use("/api/ai", aiRoutes);
 
 
 

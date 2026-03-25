@@ -29,13 +29,13 @@ const LoginPage = () => {
           email: formData.email,
           password: formData.password
         });
-
+        alert(res.data.message);
         localStorage.setItem("user", JSON.stringify(res.data.user));
         navigate("/");
 
       } else {
         const res = await api.post("/api/auth/register", formData);
-
+        alert(res.data.message);
         localStorage.setItem("user", JSON.stringify(res.data.user));
         navigate("/");
       }

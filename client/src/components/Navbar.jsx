@@ -94,6 +94,7 @@ const Navbar = () => {
                   onClick={() => {
                     localStorage.removeItem("user");
                     setUser(null);
+                    alert('Logged out successfully')
                   }}
                   className="text-red-500 font-medium"
                 >
