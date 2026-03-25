@@ -1,15 +1,15 @@
 import nlp from "compromise";
 
-const aiLikeKeywords = async (jobDescription) => {
-  const text = jobDescription.toLowerCase();
-
-  const keywordList = [
+const keywordList = [
     "react", "node.js", "mongodb", "express",
     "javascript", "typescript", "python", "java",
     "html", "css", "docker", "kubernetes",
     "aws", "azure", "git", "rest api",
     "agile", "scrum", "leadership", "communication"
   ];
+
+const aiLikeKeywords = async (jobDescription) => {
+  const text = jobDescription.toLowerCase();
 
   return keywordList.filter(k => text.includes(k));
 };
@@ -33,13 +33,16 @@ export const extractKeywords = async (jobDescription) => {
     .map(word =>
       word
         .toLowerCase()
-        .replace(/[^a-z0-9.+# ]/g, "") 
+        .replace(/[^a-z0-9.+# ]/g, "")
         .trim()
     )
     .filter(word =>
-      word.length > 2 &&          
-      word.length < 20 &&         
-      !word.includes(" ")         
+      word.length > 2 &&
+      word.length < 20 &&
+      (
+        !word.includes(" ") || 
+        keywordList.includes(word) 
+      )
     );
 
   const unique = [...new Set(cleaned)];
