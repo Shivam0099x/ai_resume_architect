@@ -1,27 +1,40 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-import HomePage from "./pages/HomePage";
-import LoginPage from "./pages/LoginPage";
-import Dashboard from "./pages/Dashboard";
-import Template from "./pages/Template";
-import AdminPage from "./pages/AdminPage";
-import JDAnalyzer from "./components/JDAnalyzer";
+import { BrowserRouter, Routes, Route } from "react-router";
+import LoginPage from "./features/auth/pages/LoginPage";
+import RegisterPage from "./features/auth/pages/RegisterPage";
+import Protected from "./features/auth/components/Protected";
+import Home from "./features/interview/pages/Home";
+import { AuthProvider } from "./features/auth/auth.context";
+import Interview from "./features/interview/pages/Interview";
+import { InterviewProvider } from "./features/interview/interview.context";
 
 const App = () => {
   return (
-    <BrowserRouter>
-
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/template" element={<Template />} />
-        <Route path="/admin" element={<AdminPage/>} />
-        <Route path="/jdanalyzer" element={<JDAnalyzer/>} />
-      </Routes>
-
-    </BrowserRouter>
+    <AuthProvider>
+      <InterviewProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<RegisterPage />} />
+            <Route
+              path="/"
+              element={
+                <Protected>
+                  <Home />
+                </Protected>
+              }
+            />
+            <Route
+              path="/interview/:interviewId"
+              element={
+                <Protected>
+                  <Interview />
+                </Protected>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
+      </InterviewProvider>
+    </AuthProvider>
   );
 };
 
