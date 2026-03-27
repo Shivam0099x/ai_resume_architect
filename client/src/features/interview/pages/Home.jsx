@@ -40,7 +40,8 @@ const Home = () => {
     }
 
     return (
-        <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
+        // Add id="main-content" to this div so the navbar can scroll to it
+        <div id="main-content" className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
             {/* Animated Background Elements */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-40 -right-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
