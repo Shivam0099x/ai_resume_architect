@@ -111,9 +111,9 @@ const resumeSchema = new mongoose.Schema({
     timestamps: true
 });
 
-resumeSchema.pre('save', function(next) {
+resumeSchema.pre('save', function() {
     this.lastModified = Date.now();
-    next();
+    
 });
 
 resumeSchema.index({ user: 1, createdAt: -1 });

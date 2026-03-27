@@ -7,7 +7,7 @@ const JDAnalyzer = () => {
 
   const handleAnalyze = async () => {
     try {
-      const res = await api.post("/api/ai/analyze-jd", {
+      const res = await api.post("/ai/analyze-jd", {
         jobDescription: jd,
       });
       alert(res.data.message);

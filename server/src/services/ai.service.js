@@ -5,7 +5,8 @@ const keywordList = [
     "javascript", "typescript", "python", "java",
     "html", "css", "docker", "kubernetes",
     "aws", "azure", "git", "rest api",
-    "agile", "scrum", "leadership", "communication"
+    "agile", "scrum", "leadership", "communication", 
+    "tailwind", "mui"
   ];
 
 const aiLikeKeywords = async (jobDescription) => {

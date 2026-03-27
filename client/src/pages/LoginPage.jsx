@@ -25,7 +25,7 @@ const LoginPage = () => {
 
     try {
       if (isLogin) {
-        const res = await api.post("/api/auth/login", {
+        const res = await api.post("/auth/login", {
           email: formData.email,
           password: formData.password
         });
@@ -34,7 +34,7 @@ const LoginPage = () => {
         navigate("/");
 
       } else {
-        const res = await api.post("/api/auth/register", formData);
+        const res = await api.post("/auth/register", formData);
         alert(res.data.message);
         localStorage.setItem("user", JSON.stringify(res.data.user));
         navigate("/");
