@@ -168,7 +168,7 @@ const Home = () => {
                                             </svg>
                                         </div>
                                         <div className="text-center">
-                                            <p className="text-white font-semibold truncate max-w-[200px]">{selectedFile.name}</p>
+                                            <p className="text-white font-semibold truncate max-w-50">{selectedFile.name}</p>
                                             <p className="text-xs text-green-400/80 mt-1">Ready for AI analysis</p>
                                         </div>
                                     </div>

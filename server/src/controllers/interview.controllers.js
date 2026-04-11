@@ -2,12 +2,17 @@ import InterviewReport from "../models/interviewReport.model.js";
 const pdfParse = await import('pdf-parse');
 import { generateInterviewReport} from '../services/ai.service.js'
 import { generateResumePdf } from "../services/ai.service.js";
+import { parseResumeToJson } from "../services/ai.service.js";
 
 
 export const generateInterViewReportController= async(req, res)=> {
 
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const { selfDescription, jobDescription } = req.body
+
+    const structuredData = await parseResumeToJson({
+    resumeText: resumeContent.text
+    });
 
     const interViewReportByAi = await generateInterviewReport({
         resume: resumeContent.text,
@@ -18,14 +23,17 @@ export const generateInterViewReportController= async(req, res)=> {
     const interviewReport = await InterviewReport.create({
         user: req.user.id,
         resume: resumeContent.text,
+        structuredData,
         selfDescription,
         jobDescription,
         ...interViewReportByAi
     })
 
+
     res.status(201).json({
         message: "Interview report generated successfully.",
-        interviewReport
+        interviewReport,
+        structuredData: structuredData
     })
 
 }

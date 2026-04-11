@@ -91,7 +91,20 @@ const interviewReportSchema = new mongoose.Schema({
     title: {
         type: String,
         required: [ true, "Job title is required" ]
-    }
+    },
+    structuredData: {
+        personalInfo: Object,
+        summary: String,
+        skills: [String],
+        experience: [
+            {
+            company: String,
+            role: String,
+            duration: String,
+            points: [String]
+            }
+        ]
+        }
 }, {
     timestamps: true
 })
