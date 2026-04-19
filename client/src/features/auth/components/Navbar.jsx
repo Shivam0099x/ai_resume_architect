@@ -97,7 +97,7 @@ const Navbar = () => {
                             Pricing
                         </button>
                         <button
-                            onClick={() => navigate('/resume-template')}
+                            onClick={() => navigate('/resume-preview')}
                             className="px-4 py-2 text-sm font-medium text-white hover:text-pink-400 transition-colors rounded-lg hover:bg-white/5"
                         >
                             Templates
@@ -187,7 +187,7 @@ const Navbar = () => {
                             </button>
                             <button
                                 onClick={() => {
-                                    navigate('/resume-template');
+                                    navigate('/resume-preview');
                                     setIsMobileMenuOpen(false);
                                 }}
                                 className="block w-full text-left px-3 py-2 text-base font-medium text-white hover:text-pink-400 hover:bg-white/5 rounded-lg transition-colors"

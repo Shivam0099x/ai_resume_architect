@@ -9,6 +9,9 @@ const Home = () => {
     const [ charCount, setCharCount ] = useState(0)
     const resumeInputRef = useRef()
     const navigate = useNavigate()
+    const [ selectedFile, setSelectedFile ] = useState(null) // New state
+    
+    
 
     const handleJobDescriptionChange = (e) => {
         const value = e.target.value
@@ -17,9 +20,31 @@ const Home = () => {
     }
 
     const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[0]
-        const data = await generateReport({ jobDescription, selfDescription, resumeFile })
-        navigate(`/interview/${data._id}`)
+        // 1. Validation: Ensure both job description and profile data (file or text) exist
+        if (!jobDescription) {
+            alert("Please provide a job description.");
+            return;
+        }
+
+        if (!selectedFile && !selfDescription) {
+            alert("Please upload a resume or provide a self-description.");
+            return;
+        }
+
+        // 2. Use 'selectedFile' from state instead of the ref
+        try {
+            const data = await generateReport({ 
+                jobDescription, 
+                selfDescription, 
+                resumeFile: selectedFile // Use state here
+            });
+
+            if (data?._id) {
+                navigate(`/interview/${data._id}`);
+            }
+        } catch (error) {
+            console.error("Error generating report:", error);
+        }
     }
 
     if (loading) {
@@ -117,39 +142,70 @@ const Home = () => {
                                 <h2 className="text-lg font-semibold text-white">Your Profile</h2>
                             </div>
 
-                            {/* Upload Resume */}
+                            {/* Upload Resume Section */}
                             <div className="mb-6">
                                 <div className="flex items-center justify-between mb-2">
                                     <label className="text-sm font-medium text-white">Upload Resume</label>
-                                    <span className="px-2 py-1 text-xs font-semibold text-pink-400 bg-pink-500/10 rounded-full border border-pink-500/20">
-                                        Best Results
-                                    </span>
+                                    {selectedFile && (
+                                        <button 
+                                            onClick={() => {
+                                                setSelectedFile(null);
+                                                if (resumeInputRef.current) resumeInputRef.current.value = ""; 
+                                            }}
+                                            className="text-xs text-pink-400 hover:text-pink-300 underline transition-colors"
+                                        >
+                                            Remove File
+                                        </button>
+                                    )}
                                 </div>
-                                <label 
-                                    htmlFor="resume" 
-                                    className="block w-full cursor-pointer group"
-                                >
-                                    <div className="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-pink-500 hover:bg-pink-500/5 transition-all">
-                                        <div className="flex flex-col items-center gap-3">
-                                            <div className="p-3 bg-pink-500/10 rounded-full group-hover:scale-110 transition-transform">
-                                                <svg className="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <polyline points="16 16 12 12 8 16" strokeWidth="2" />
-                                                    <line x1="12" y1="12" x2="12" y2="21" strokeWidth="2" />
-                                                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" strokeWidth="2" />
-                                                </svg>
-                                            </div>
-                                            <p className="text-white font-medium">Click to upload or drag & drop</p>
-                                            <p className="text-sm text-slate-400">PDF or DOCX (Max 5MB)</p>
+
+                                {selectedFile ? (
+                                    /* SUCCESS STATE - When file is selected */
+                                    <div className="group border-2 border-dashed border-green-500/40 bg-green-500/5 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 transition-all">
+                                        <div className="p-3 bg-green-500/20 rounded-full group-hover:scale-110 transition-transform">
+                                            <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </div>
+                                        <div className="text-center">
+                                            <p className="text-white font-semibold truncate max-w-50">{selectedFile.name}</p>
+                                            <p className="text-xs text-green-400/80 mt-1">Ready for AI analysis</p>
                                         </div>
                                     </div>
-                                    <input 
-                                        ref={resumeInputRef} 
-                                        hidden 
-                                        type="file" 
-                                        id="resume" 
-                                        accept=".pdf,.docx" 
-                                    />
-                                </label>
+                                ) : (
+                                    /* BEAUTIFIED UPLOAD STATE - The "Dropzone" */
+                                    <div 
+                                        onClick={() => resumeInputRef.current?.click()}
+                                        className="relative group cursor-pointer border-2 border-dashed border-slate-600 hover:border-pink-500/50 bg-slate-900/30 hover:bg-slate-900/60 rounded-2xl p-8 transition-all duration-300 flex flex-col items-center justify-center gap-4"
+                                    >
+                                        <input
+                                            type="file"
+                                            ref={resumeInputRef}
+                                            onChange={(e) => setSelectedFile(e.target.files[0])}
+                                            className="hidden"
+                                            accept=".pdf,.doc,.docx"
+                                        />
+                                        
+                                        {/* Upload Icon with pulse effect */}
+                                        <div className="relative">
+                                            <div className="absolute inset-0 bg-pink-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                            <div className="relative p-4 bg-slate-800 rounded-xl border border-slate-700 group-hover:border-pink-500/50 transition-colors">
+                                                <svg className="w-8 h-8 text-slate-400 group-hover:text-pink-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <div className="text-center">
+                                            <p className="text-sm font-medium text-white group-hover:text-pink-400 transition-colors">
+                                                Click to upload <span className="text-slate-400 font-normal text-xs ml-1">or drag and drop</span>
+                                            </p>
+                                            <p className="text-[11px] text-slate-500 mt-1">
+                                                PDF, DOCX (Max 5MB)
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* OR Divider */}

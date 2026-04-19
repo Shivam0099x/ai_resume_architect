@@ -9,10 +9,11 @@ import { InterviewProvider } from "./features/interview/interview.context";
 import Navbar from "./features/auth/components/Navbar"; 
 import LandingPage from "./features/auth/components/LandingPage"
 import Pricing from "./features/auth/components/Pricing"; 
-import ResumeTemplate from "./features/auth/components/ResumeTemplate"; 
 import About from "./features/auth/components/About"; 
+import ResumePage from "./features/auth/pages/ResumePage";
 
 const App = () => {
+
   return (
     <AuthProvider>
       <InterviewProvider>
@@ -45,7 +46,7 @@ const App = () => {
               
               {/* Public Pages */}
               <Route path="/pricing" element={<Pricing />} />
-              <Route path="/resume-template" element={<ResumeTemplate />} />
+              <Route path="/resume-preview" element={<ResumePage />} />
               <Route path="/about" element={<About />} />
             </Routes>
           </main>

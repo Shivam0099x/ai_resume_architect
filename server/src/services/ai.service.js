@@ -345,6 +345,7 @@ export async function generateResumePdf({
       ),
   });
 
+  
   // Enhanced prompt with specific instructions for content optimization
   const prompt = `You are an expert resume writer and career coach specializing in ATS-optimized resumes. Your task is to create a powerful, tailored resume that highlights the candidate's strengths and aligns perfectly with the job description.
 
@@ -1036,4 +1037,67 @@ function escapeHtml(text) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+
+const resumeParseSchema = z.object({
+  personalInfo: z.object({
+    name: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    linkedin: z.string().optional(),
+    github: z.string().optional()
+  }),
+  summary: z.string(),
+  skills: z.array(z.string()),
+  experience: z.array(
+    z.object({
+      company: z.string(),
+      role: z.string(),
+      duration: z.string(),
+      points: z.array(z.string())
+    })
+  )
+});
+
+export async function parseResumeToJson({ resumeText }) {
+  const prompt = `
+Extract structured information from this resume.
+
+Return ONLY JSON in this format:
+
+{
+  "personalInfo": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "linkedin": "",
+    "github": ""
+  },
+  "summary": "",
+  "skills": [],
+  "experience": [
+    {
+      "company": "",
+      "role": "",
+      "duration": "",
+      "points": []
+    }
+  ]
+}
+
+Resume:
+${resumeText}
+`;
+
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: prompt,
+    config: {
+      responseMimeType: "application/json"
+    }
+  });
+
+  const parsed = JSON.parse(response.text);
+  return resumeParseSchema.parse(parsed);
 }
